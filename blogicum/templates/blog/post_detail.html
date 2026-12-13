@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} — Блогикум{% endblock %}
+
+{% block content %}
+  <article class="post">
+    <p class="post__meta">
+      <span>{{ post.pub_date|date:"d E Y в H:i" }}</span>
+      <span>{{ post.location|default:"Планета Земля" }}</span>
+      <span>
+        <a class="post__category" href="{% url 'blog:category_posts' post.category.slug %}">
+          {{ post.category.title }}
+        </a>
+      </span>
+      <span>{{ post.author.get_full_name|default:post.author.username }}</span>
+    </p>
+    <h1 class="post__title">{{ post.title }}</h1>
+    <p class="post__text">{{ post.text }}</p>
+    <a class="post__back" href="{% url 'blog:index' %}">Вернуться в ленту</a>
+  </article>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ category.title }} — Блогикум{% endblock %}
+
+{% block content %}
+  <header class="category-header">
+    <h1 class="page__title">{{ category.title }}</h1>
+    <p class="category-header__description">{{ category.description }}</p>
+  </header>
+  {% if post_list %}
+    <div class="post-list">
+      {% for post in post_list %}
+        {% include "includes/post_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">В этой категории пока нет публикаций.</p>
+  {% endif %}
+{% endblock %}

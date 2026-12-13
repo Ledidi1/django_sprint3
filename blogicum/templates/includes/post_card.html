@@ -1,0 +1,13 @@
+<article class="post-card">
+  <p class="post-card__meta">
+    {{ post.pub_date|date:"d E Y в H:i" }} · {{ post.location|default:"Планета Земля" }}
+  </p>
+  <h2 class="post-card__title">
+    <a href="{% url 'blog:post_detail' post.id %}">{{ post.title }}</a>
+  </h2>
+  <p class="post-card__category">
+    <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+  </p>
+  <p class="post-card__text">{{ post.text }}</p>
+  <a class="post-card__link" href="{% url 'blog:post_detail' post.id %}">Читать далее</a>
+</article>

@@ -152,6 +152,15 @@ body.page {
   background: var(--color-accent-soft);
 }
 
+.post-card__category a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-card__category a:hover {
+  text-decoration: underline;
+}
+
 .post-card__text {
   margin: 0;
   color: #33333f;
@@ -196,6 +205,16 @@ body.page {
   margin: 0 0 14px;
   font-size: 15px;
   color: var(--color-muted);
+}
+
+.post__category {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post__category:hover {
+  text-decoration: underline;
 }
 
 .post__title {
