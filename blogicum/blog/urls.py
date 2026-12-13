@@ -6,4 +6,10 @@ app_name = 'blog'
 
 urlpatterns = [
     path('', views.index, name='index'),
+    path('posts/<int:pk>/', views.post_detail, name='post_detail'),
+    path(
+        'category/<slug:slug>/',
+        views.category_posts,
+        name='category_posts',
+    ),
 ]
