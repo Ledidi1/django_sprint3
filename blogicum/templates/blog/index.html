@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Лента записей — Блогикум{% endblock %}
+
+{% block content %}
+  <h1 class="page__title">Лента записей</h1>
+  <div class="post-list">
+    {% for post in posts %}
+      <article class="post-card">
+        <p class="post-card__meta">{{ post.location }} · {{ post.date }}</p>
+        <h2 class="post-card__title">{{ post.title }}</h2>
+        <p class="post-card__category">{{ post.category }}</p>
+        <p class="post-card__text">{{ post.text }}</p>
+      </article>
+    {% empty %}
+      <p>Публикаций пока нет.</p>
+    {% endfor %}
+  </div>
+{% endblock %}
